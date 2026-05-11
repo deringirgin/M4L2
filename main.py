@@ -1,4 +1,5 @@
 # Kütüphaneleri yükleme/Flask'a bağlanma
+import email
 from flask import Flask, render_template, request, redirect, session
 # Veti tabanı kütüphanesine bağlanma
 from flask_sqlalchemy import SQLAlchemy
@@ -110,9 +111,9 @@ def form_create():
         title =  request.form['title']
         subtitle =  request.form['subtitle']
         text =  request.form['text']
-
+        email = session['user_email']
         # Görev #4. Kullanıcı adına kart oluşturma işlemini gerçekleştirin.
-        card = Card(title=title, subtitle=subtitle, text=text)
+        card = Card(title=title, subtitle=subtitle, text=text, user_email=email)
 
         db.session.add(card)
         db.session.commit()
